@@ -1,0 +1,21 @@
+{
+  "name": "movie-api",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "node --watch src/app.js",
+    "seed": "node prisma/seed.js",
+    "migrate": "prisma migrate deploy",
+    "generate": "prisma generate",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "@prisma/client": "6.19.0",
+    "prisma": "6.19.0",
+    "express": "4.21.2",
+    "dotenv": "16.6.1",
+    "swagger-ui-express": "5.0.1",
+    "yaml": "2.8.1"
+  }
+}
