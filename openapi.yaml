@@ -1,1702 +1,1546 @@
 {
   "openapi": "3.0.3",
-  "info": {
-    "title": "Movie API",
-    "version": "1.0.0"
-  },
-  "tags": [
+  "info": { "title": "Movie API", "version": "1.0.0" },
+  "tags":
+    [
+      { "name": "Genre" },
+      { "name": "Director" },
+      { "name": "Movie" },
+      { "name": "Review" },
+    ],
+  "paths":
     {
-      "name": "Genre"
-    },
-    {
-      "name": "Director"
-    },
-    {
-      "name": "Movie"
-    },
-    {
-      "name": "Review"
-    }
-  ],
-  "paths": {
-    "/genres": {
-      "get": {
-        "tags": [
-          "Genre"
-        ],
-        "summary": "GET /genres",
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GenreList"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Invalid request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/page"
-          },
-          {
-            "$ref": "#/components/parameters/limit"
-          }
-        ]
-      },
-      "post": {
-        "tags": [
-          "Genre"
-        ],
-        "summary": "POST /genres",
-        "responses": {
-          "201": {
-            "description": "Created",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Genre"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Invalid request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Conflict",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/GenreCreate"
-              },
-              "example": {
-                "name": "Adventure"
-              }
-            }
-          }
-        }
-      }
-    },
-    "/genres/{id}": {
-      "get": {
-        "tags": [
-          "Genre"
-        ],
-        "summary": "GET /genres/{id}",
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Genre"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Invalid request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "minimum": 1
-            }
-          }
-        ]
-      },
-      "patch": {
-        "tags": [
-          "Genre"
-        ],
-        "summary": "PATCH /genres/{id}",
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Genre"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Invalid request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Conflict",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "minimum": 1
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/GenrePatch"
-              },
-              "example": {
-                "name": "Adventure"
-              }
-            }
-          }
-        }
-      },
-      "delete": {
-        "tags": [
-          "Genre"
-        ],
-        "summary": "DELETE /genres/{id}",
-        "responses": {
-          "204": {
-            "description": "No content"
-          },
-          "400": {
-            "description": "Invalid request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Conflict",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "minimum": 1
-            }
-          }
-        ]
-      }
-    },
-    "/directors": {
-      "get": {
-        "tags": [
-          "Director"
-        ],
-        "summary": "GET /directors",
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/DirectorList"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Invalid request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/page"
-          },
-          {
-            "$ref": "#/components/parameters/limit"
-          }
-        ]
-      },
-      "post": {
-        "tags": [
-          "Director"
-        ],
-        "summary": "POST /directors",
-        "responses": {
-          "201": {
-            "description": "Created",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Director"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Invalid request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/DirectorCreate"
-              },
-              "example": {
-                "name": "Peter Jackson",
-                "birthYear": 1961
-              }
-            }
-          }
-        }
-      }
-    },
-    "/directors/{id}": {
-      "get": {
-        "tags": [
-          "Director"
-        ],
-        "summary": "GET /directors/{id}",
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Director"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Invalid request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "minimum": 1
-            }
-          }
-        ]
-      },
-      "patch": {
-        "tags": [
-          "Director"
-        ],
-        "summary": "PATCH /directors/{id}",
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Director"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Invalid request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "minimum": 1
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/DirectorPatch"
-              },
-              "example": {
-                "name": "Peter Jackson"
-              }
-            }
-          }
-        }
-      },
-      "delete": {
-        "tags": [
-          "Director"
-        ],
-        "summary": "DELETE /directors/{id}",
-        "responses": {
-          "204": {
-            "description": "No content"
-          },
-          "400": {
-            "description": "Invalid request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "minimum": 1
-            }
-          }
-        ]
-      }
-    },
-    "/movies": {
-      "get": {
-        "tags": [
-          "Movie"
-        ],
-        "summary": "GET /movies",
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MovieList"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Invalid request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/page"
-          },
-          {
-            "$ref": "#/components/parameters/limit"
-          },
-          {
-            "name": "q",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "minLength": 1
-            }
-          },
-          {
-            "name": "genreId",
-            "in": "query",
-            "schema": {
-              "type": "integer",
-              "minimum": 1
-            }
-          },
-          {
-            "name": "directorId",
-            "in": "query",
-            "schema": {
-              "type": "integer",
-              "minimum": 1
-            }
-          },
-          {
-            "name": "hasDirector",
-            "in": "query",
-            "schema": {
-              "type": "boolean"
-            }
-          },
-          {
-            "name": "minYear",
-            "in": "query",
-            "schema": {
-              "type": "integer"
-            }
-          },
-          {
-            "name": "maxYear",
-            "in": "query",
-            "schema": {
-              "type": "integer"
-            }
-          },
-          {
-            "name": "isShowing",
-            "in": "query",
-            "schema": {
-              "type": "boolean"
-            }
-          },
-          {
-            "name": "sort",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "title",
-                "year",
-                "durationMin",
-                "createdAt"
-              ]
-            }
-          },
-          {
-            "name": "order",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "asc",
-                "desc"
-              ],
-              "default": "desc"
-            }
-          },
-          {
-            "name": "minRating",
-            "in": "query",
-            "required": false,
-            "description": "Minimum average review rating. Movies without reviews are excluded when this filter is supplied.",
-            "schema": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 5
+      "/genres":
+        {
+          "get":
+            {
+              "tags": ["Genre"],
+              "summary": "GET /genres",
+              "responses":
+                {
+                  "200":
+                    {
+                      "description": "Success",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/GenreList" },
+                            },
+                        },
+                    },
+                  "400":
+                    {
+                      "description": "Invalid request",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Error" },
+                            },
+                        },
+                    },
+                },
+              "parameters":
+                [
+                  { "$ref": "#/components/parameters/page" },
+                  { "$ref": "#/components/parameters/limit" },
+                ],
             },
-            "example": 4
-          }
-        ]
-      },
-      "post": {
-        "tags": [
-          "Movie"
-        ],
-        "summary": "POST /movies",
-        "responses": {
-          "201": {
-            "description": "Created",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Movie"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Invalid request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
+          "post":
+            {
+              "tags": ["Genre"],
+              "summary": "POST /genres",
+              "responses":
+                {
+                  "201":
+                    {
+                      "description": "Created",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Genre" },
+                            },
+                        },
+                    },
+                  "400":
+                    {
+                      "description": "Invalid request",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Error" },
+                            },
+                        },
+                    },
+                  "409":
+                    {
+                      "description": "Conflict",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Error" },
+                            },
+                        },
+                    },
+                },
+              "requestBody":
+                {
+                  "required": true,
+                  "content":
+                    {
+                      "application/json":
+                        {
+                          "schema":
+                            { "$ref": "#/components/schemas/GenreCreate" },
+                          "example": { "name": "Adventure" },
+                        },
+                    },
+                },
+            },
         },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/MovieCreate"
-              },
-              "example": {
-                "title": "Demo Movie",
-                "year": 2024,
-                "durationMin": 120,
-                "genreId": 1,
-                "directorId": 1,
-                "isShowing": true
-              }
-            }
-          }
-        }
-      }
+      "/genres/{id}":
+        {
+          "get":
+            {
+              "tags": ["Genre"],
+              "summary": "GET /genres/{id}",
+              "responses":
+                {
+                  "200":
+                    {
+                      "description": "Success",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Genre" },
+                            },
+                        },
+                    },
+                  "400":
+                    {
+                      "description": "Invalid request",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Error" },
+                            },
+                        },
+                    },
+                  "404":
+                    {
+                      "description": "Not found",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Error" },
+                            },
+                        },
+                    },
+                },
+              "parameters":
+                [
+                  {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "schema": { "type": "integer", "minimum": 1 },
+                  },
+                ],
+            },
+          "patch":
+            {
+              "tags": ["Genre"],
+              "summary": "PATCH /genres/{id}",
+              "responses":
+                {
+                  "200":
+                    {
+                      "description": "Success",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Genre" },
+                            },
+                        },
+                    },
+                  "400":
+                    {
+                      "description": "Invalid request",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Error" },
+                            },
+                        },
+                    },
+                  "404":
+                    {
+                      "description": "Not found",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Error" },
+                            },
+                        },
+                    },
+                  "409":
+                    {
+                      "description": "Conflict",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Error" },
+                            },
+                        },
+                    },
+                },
+              "parameters":
+                [
+                  {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "schema": { "type": "integer", "minimum": 1 },
+                  },
+                ],
+              "requestBody":
+                {
+                  "required": true,
+                  "content":
+                    {
+                      "application/json":
+                        {
+                          "schema":
+                            { "$ref": "#/components/schemas/GenrePatch" },
+                          "example": { "name": "Adventure" },
+                        },
+                    },
+                },
+            },
+          "delete":
+            {
+              "tags": ["Genre"],
+              "summary": "DELETE /genres/{id}",
+              "responses":
+                {
+                  "204": { "description": "No content" },
+                  "400":
+                    {
+                      "description": "Invalid request",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Error" },
+                            },
+                        },
+                    },
+                  "404":
+                    {
+                      "description": "Not found",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Error" },
+                            },
+                        },
+                    },
+                  "409":
+                    {
+                      "description": "Conflict",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Error" },
+                            },
+                        },
+                    },
+                },
+              "parameters":
+                [
+                  {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "schema": { "type": "integer", "minimum": 1 },
+                  },
+                ],
+            },
+        },
+      "/directors":
+        {
+          "get":
+            {
+              "tags": ["Director"],
+              "summary": "GET /directors",
+              "responses":
+                {
+                  "200":
+                    {
+                      "description": "Success",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/DirectorList" },
+                            },
+                        },
+                    },
+                  "400":
+                    {
+                      "description": "Invalid request",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Error" },
+                            },
+                        },
+                    },
+                },
+              "parameters":
+                [
+                  { "$ref": "#/components/parameters/page" },
+                  { "$ref": "#/components/parameters/limit" },
+                ],
+            },
+          "post":
+            {
+              "tags": ["Director"],
+              "summary": "POST /directors",
+              "responses":
+                {
+                  "201":
+                    {
+                      "description": "Created",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Director" },
+                            },
+                        },
+                    },
+                  "400":
+                    {
+                      "description": "Invalid request",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Error" },
+                            },
+                        },
+                    },
+                },
+              "requestBody":
+                {
+                  "required": true,
+                  "content":
+                    {
+                      "application/json":
+                        {
+                          "schema":
+                            { "$ref": "#/components/schemas/DirectorCreate" },
+                          "example":
+                            { "name": "Peter Jackson", "birthYear": 1961 },
+                        },
+                    },
+                },
+            },
+        },
+      "/directors/{id}":
+        {
+          "get":
+            {
+              "tags": ["Director"],
+              "summary": "GET /directors/{id}",
+              "responses":
+                {
+                  "200":
+                    {
+                      "description": "Success",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Director" },
+                            },
+                        },
+                    },
+                  "400":
+                    {
+                      "description": "Invalid request",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Error" },
+                            },
+                        },
+                    },
+                  "404":
+                    {
+                      "description": "Not found",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Error" },
+                            },
+                        },
+                    },
+                },
+              "parameters":
+                [
+                  {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "schema": { "type": "integer", "minimum": 1 },
+                  },
+                ],
+            },
+          "patch":
+            {
+              "tags": ["Director"],
+              "summary": "PATCH /directors/{id}",
+              "responses":
+                {
+                  "200":
+                    {
+                      "description": "Success",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Director" },
+                            },
+                        },
+                    },
+                  "400":
+                    {
+                      "description": "Invalid request",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Error" },
+                            },
+                        },
+                    },
+                  "404":
+                    {
+                      "description": "Not found",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Error" },
+                            },
+                        },
+                    },
+                },
+              "parameters":
+                [
+                  {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "schema": { "type": "integer", "minimum": 1 },
+                  },
+                ],
+              "requestBody":
+                {
+                  "required": true,
+                  "content":
+                    {
+                      "application/json":
+                        {
+                          "schema":
+                            { "$ref": "#/components/schemas/DirectorPatch" },
+                          "example": { "name": "Peter Jackson" },
+                        },
+                    },
+                },
+            },
+          "delete":
+            {
+              "tags": ["Director"],
+              "summary": "DELETE /directors/{id}",
+              "responses":
+                {
+                  "204": { "description": "No content" },
+                  "400":
+                    {
+                      "description": "Invalid request",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Error" },
+                            },
+                        },
+                    },
+                  "404":
+                    {
+                      "description": "Not found",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Error" },
+                            },
+                        },
+                    },
+                },
+              "parameters":
+                [
+                  {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "schema": { "type": "integer", "minimum": 1 },
+                  },
+                ],
+            },
+        },
+      "/movies":
+        {
+          "get":
+            {
+              "tags": ["Movie"],
+              "summary": "GET /movies",
+              "responses":
+                {
+                  "200":
+                    {
+                      "description": "Success",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/MovieList" },
+                            },
+                        },
+                    },
+                  "400":
+                    {
+                      "description": "Invalid request",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Error" },
+                            },
+                        },
+                    },
+                },
+              "parameters":
+                [
+                  { "$ref": "#/components/parameters/page" },
+                  { "$ref": "#/components/parameters/limit" },
+                  {
+                    "name": "q",
+                    "in": "query",
+                    "schema": { "type": "string", "minLength": 1 },
+                  },
+                  {
+                    "name": "genreId",
+                    "in": "query",
+                    "schema": { "type": "integer", "minimum": 1 },
+                  },
+                  {
+                    "name": "directorId",
+                    "in": "query",
+                    "schema": { "type": "integer", "minimum": 1 },
+                  },
+                  {
+                    "name": "hasDirector",
+                    "in": "query",
+                    "schema": { "type": "boolean" },
+                  },
+                  {
+                    "name": "minYear",
+                    "in": "query",
+                    "schema": { "type": "integer" },
+                  },
+                  {
+                    "name": "maxYear",
+                    "in": "query",
+                    "schema": { "type": "integer" },
+                  },
+                  {
+                    "name": "isShowing",
+                    "in": "query",
+                    "schema": { "type": "boolean" },
+                  },
+                  {
+                    "name": "sort",
+                    "in": "query",
+                    "schema":
+                      {
+                        "type": "string",
+                        "enum": ["title", "year", "durationMin", "createdAt"],
+                      },
+                  },
+                  {
+                    "name": "order",
+                    "in": "query",
+                    "schema":
+                      {
+                        "type": "string",
+                        "enum": ["asc", "desc"],
+                        "default": "desc",
+                      },
+                  },
+                  {
+                    "name": "minRating",
+                    "in": "query",
+                    "required": false,
+                    "description": "Minimum average review rating. Movies without reviews are excluded when this filter is supplied.",
+                    "schema": { "type": "integer", "minimum": 1, "maximum": 5 },
+                    "example": 4,
+                  },
+                ],
+            },
+          "post":
+            {
+              "tags": ["Movie"],
+              "summary": "POST /movies",
+              "responses":
+                {
+                  "201":
+                    {
+                      "description": "Created",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Movie" },
+                            },
+                        },
+                    },
+                  "400":
+                    {
+                      "description": "Invalid request",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Error" },
+                            },
+                        },
+                    },
+                },
+              "requestBody":
+                {
+                  "required": true,
+                  "content":
+                    {
+                      "application/json":
+                        {
+                          "schema":
+                            { "$ref": "#/components/schemas/MovieCreate" },
+                          "example":
+                            {
+                              "title": "Demo Movie",
+                              "year": 2024,
+                              "durationMin": 120,
+                              "genreId": 1,
+                              "directorId": 1,
+                              "isShowing": true,
+                            },
+                        },
+                    },
+                },
+            },
+        },
+      "/movies/{id}":
+        {
+          "get":
+            {
+              "tags": ["Movie"],
+              "summary": "GET /movies/{id}",
+              "responses":
+                {
+                  "200":
+                    {
+                      "description": "Success",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/MovieDetail" },
+                            },
+                        },
+                    },
+                  "400":
+                    {
+                      "description": "Invalid request",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Error" },
+                            },
+                        },
+                    },
+                  "404":
+                    {
+                      "description": "Not found",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Error" },
+                            },
+                        },
+                    },
+                },
+              "parameters":
+                [
+                  {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "schema": { "type": "integer", "minimum": 1 },
+                  },
+                ],
+            },
+          "patch":
+            {
+              "tags": ["Movie"],
+              "summary": "PATCH /movies/{id}",
+              "responses":
+                {
+                  "200":
+                    {
+                      "description": "Success",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Movie" },
+                            },
+                        },
+                    },
+                  "400":
+                    {
+                      "description": "Invalid request",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Error" },
+                            },
+                        },
+                    },
+                  "404":
+                    {
+                      "description": "Not found",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Error" },
+                            },
+                        },
+                    },
+                },
+              "parameters":
+                [
+                  {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "schema": { "type": "integer", "minimum": 1 },
+                  },
+                ],
+              "requestBody":
+                {
+                  "required": true,
+                  "content":
+                    {
+                      "application/json":
+                        {
+                          "schema":
+                            { "$ref": "#/components/schemas/MoviePatch" },
+                          "example": { "title": "Demo Movie" },
+                        },
+                    },
+                },
+            },
+          "delete":
+            {
+              "tags": ["Movie"],
+              "summary": "DELETE /movies/{id}",
+              "responses":
+                {
+                  "204": { "description": "No content" },
+                  "400":
+                    {
+                      "description": "Invalid request",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Error" },
+                            },
+                        },
+                    },
+                  "404":
+                    {
+                      "description": "Not found",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Error" },
+                            },
+                        },
+                    },
+                },
+              "parameters":
+                [
+                  {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "schema": { "type": "integer", "minimum": 1 },
+                  },
+                ],
+            },
+        },
+      "/genres/{id}/movies":
+        {
+          "get":
+            {
+              "tags": ["Genre"],
+              "summary": "GET /genres/{id}/movies",
+              "responses":
+                {
+                  "200":
+                    {
+                      "description": "Success",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/MovieList" },
+                            },
+                        },
+                    },
+                  "400":
+                    {
+                      "description": "Invalid request",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Error" },
+                            },
+                        },
+                    },
+                  "404":
+                    {
+                      "description": "Not found",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Error" },
+                            },
+                        },
+                    },
+                },
+              "parameters":
+                [
+                  {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "schema": { "type": "integer", "minimum": 1 },
+                  },
+                  { "$ref": "#/components/parameters/page" },
+                  { "$ref": "#/components/parameters/limit" },
+                ],
+            },
+        },
+      "/directors/{id}/movies":
+        {
+          "get":
+            {
+              "tags": ["Director"],
+              "summary": "GET /directors/{id}/movies",
+              "responses":
+                {
+                  "200":
+                    {
+                      "description": "Success",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/MovieList" },
+                            },
+                        },
+                    },
+                  "400":
+                    {
+                      "description": "Invalid request",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Error" },
+                            },
+                        },
+                    },
+                  "404":
+                    {
+                      "description": "Not found",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Error" },
+                            },
+                        },
+                    },
+                },
+              "parameters":
+                [
+                  {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "schema": { "type": "integer", "minimum": 1 },
+                  },
+                  { "$ref": "#/components/parameters/page" },
+                  { "$ref": "#/components/parameters/limit" },
+                ],
+            },
+        },
+      "/movies/{id}/reviews":
+        {
+          "get":
+            {
+              "tags": ["Review"],
+              "summary": "GET /movies/{id}/reviews",
+              "responses":
+                {
+                  "200":
+                    {
+                      "description": "Success",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/ReviewList" },
+                            },
+                        },
+                    },
+                  "400":
+                    {
+                      "description": "Invalid request",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Error" },
+                            },
+                        },
+                    },
+                  "404":
+                    {
+                      "description": "Not found",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Error" },
+                            },
+                        },
+                    },
+                },
+              "parameters":
+                [
+                  {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "schema": { "type": "integer", "minimum": 1 },
+                  },
+                  { "$ref": "#/components/parameters/page" },
+                  { "$ref": "#/components/parameters/limit" },
+                  {
+                    "name": "sort",
+                    "in": "query",
+                    "schema":
+                      { "type": "string", "enum": ["rating", "createdAt"] },
+                  },
+                  {
+                    "name": "order",
+                    "in": "query",
+                    "schema": { "type": "string", "enum": ["asc", "desc"] },
+                  },
+                ],
+            },
+          "post":
+            {
+              "tags": ["Review"],
+              "summary": "POST /movies/{id}/reviews",
+              "responses":
+                {
+                  "201":
+                    {
+                      "description": "Created",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Review" },
+                            },
+                        },
+                    },
+                  "400":
+                    {
+                      "description": "Invalid request",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Error" },
+                            },
+                        },
+                    },
+                  "404":
+                    {
+                      "description": "Not found",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Error" },
+                            },
+                        },
+                    },
+                  "409":
+                    {
+                      "description": "Conflict",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Error" },
+                            },
+                        },
+                    },
+                },
+              "parameters":
+                [
+                  {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "schema": { "type": "integer", "minimum": 1 },
+                  },
+                ],
+              "requestBody":
+                {
+                  "required": true,
+                  "content":
+                    {
+                      "application/json":
+                        {
+                          "schema":
+                            { "$ref": "#/components/schemas/ReviewCreate" },
+                          "example":
+                            {
+                              "rating": 5,
+                              "authorName": "Demo Reviewer",
+                              "comment": "Great film",
+                            },
+                        },
+                    },
+                },
+            },
+        },
+      "/reviews/{id}":
+        {
+          "patch":
+            {
+              "tags": ["Review"],
+              "summary": "PATCH /reviews/{id}",
+              "responses":
+                {
+                  "200":
+                    {
+                      "description": "Success",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Review" },
+                            },
+                        },
+                    },
+                  "400":
+                    {
+                      "description": "Invalid request",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Error" },
+                            },
+                        },
+                    },
+                  "404":
+                    {
+                      "description": "Not found",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Error" },
+                            },
+                        },
+                    },
+                },
+              "parameters":
+                [
+                  {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "schema": { "type": "integer", "minimum": 1 },
+                  },
+                ],
+              "requestBody":
+                {
+                  "required": true,
+                  "content":
+                    {
+                      "application/json":
+                        {
+                          "schema":
+                            { "$ref": "#/components/schemas/ReviewPatch" },
+                          "example": { "rating": 5 },
+                        },
+                    },
+                },
+            },
+          "delete":
+            {
+              "tags": ["Review"],
+              "summary": "DELETE /reviews/{id}",
+              "responses":
+                {
+                  "204": { "description": "No content" },
+                  "400":
+                    {
+                      "description": "Invalid request",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Error" },
+                            },
+                        },
+                    },
+                  "404":
+                    {
+                      "description": "Not found",
+                      "content":
+                        {
+                          "application/json":
+                            {
+                              "schema":
+                                { "$ref": "#/components/schemas/Error" },
+                            },
+                        },
+                    },
+                },
+              "parameters":
+                [
+                  {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "schema": { "type": "integer", "minimum": 1 },
+                  },
+                ],
+            },
+        },
     },
-    "/movies/{id}": {
-      "get": {
-        "tags": [
-          "Movie"
-        ],
-        "summary": "GET /movies/{id}",
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MovieDetail"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Invalid request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
+  "components":
+    {
+      "schemas":
+        {
+          "Error":
+            {
+              "type": "object",
+              "properties":
+                {
+                  "message": { "type": "string", "minLength": 1 },
+                  "field": { "type": "string", "minLength": 1 },
+                },
+              "required": ["message"],
+            },
+          "Meta":
+            {
+              "type": "object",
+              "properties":
+                {
+                  "page": { "type": "integer" },
+                  "limit": { "type": "integer" },
+                  "total": { "type": "integer" },
+                  "pages": { "type": "integer" },
+                },
+              "required": ["page", "limit", "total", "pages"],
+            },
+          "Genre":
+            {
+              "type": "object",
+              "properties":
+                {
+                  "id": { "type": "integer", "minimum": 1 },
+                  "name": { "type": "string", "minLength": 1 },
+                  "createdAt": { "type": "string", "format": "date-time" },
+                  "_count":
+                    {
+                      "type": "object",
+                      "properties": { "movies": { "type": "integer" } },
+                    },
+                },
+            },
+          "GenreList":
+            {
+              "type": "object",
+              "properties":
+                {
+                  "data":
+                    {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/Genre" },
+                    },
+                  "meta": { "$ref": "#/components/schemas/Meta" },
+                },
+              "required": ["data", "meta"],
+            },
+          "GenreCreate":
+            {
+              "type": "object",
+              "properties": { "name": { "type": "string", "minLength": 1 } },
+              "required": ["name"],
+              "additionalProperties": false,
+            },
+          "GenrePatch":
+            {
+              "type": "object",
+              "properties": { "name": { "type": "string", "minLength": 1 } },
+              "additionalProperties": false,
+              "minProperties": 1,
+            },
+          "Director":
+            {
+              "type": "object",
+              "properties":
+                {
+                  "id": { "type": "integer", "minimum": 1 },
+                  "name": { "type": "string", "minLength": 1 },
+                  "birthYear": { "type": "integer", "nullable": true },
+                  "createdAt": { "type": "string", "format": "date-time" },
+                  "_count":
+                    {
+                      "type": "object",
+                      "properties": { "movies": { "type": "integer" } },
+                    },
+                },
+            },
+          "DirectorList":
+            {
+              "type": "object",
+              "properties":
+                {
+                  "data":
+                    {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/Director" },
+                    },
+                  "meta": { "$ref": "#/components/schemas/Meta" },
+                },
+              "required": ["data", "meta"],
+            },
+          "DirectorCreate":
+            {
+              "type": "object",
+              "properties":
+                {
+                  "name": { "type": "string", "minLength": 1 },
+                  "birthYear": { "type": "integer", "nullable": true },
+                },
+              "required": ["name"],
+              "additionalProperties": false,
+            },
+          "DirectorPatch":
+            {
+              "type": "object",
+              "properties":
+                {
+                  "name": { "type": "string", "minLength": 1 },
+                  "birthYear": { "type": "integer", "nullable": true },
+                },
+              "additionalProperties": false,
+              "minProperties": 1,
+            },
+          "Movie":
+            {
+              "type": "object",
+              "properties":
+                {
+                  "id": { "type": "integer", "minimum": 1 },
+                  "title": { "type": "string", "minLength": 1 },
+                  "year": { "type": "integer", "minimum": 1900 },
+                  "durationMin": { "type": "integer", "minimum": 1 },
+                  "description":
+                    { "type": "string", "minLength": 1, "nullable": true },
+                  "isShowing": { "type": "boolean" },
+                  "genreId": { "type": "integer", "minimum": 1 },
+                  "directorId":
+                    { "type": "integer", "minimum": 1, "nullable": true },
+                  "createdAt": { "type": "string", "format": "date-time" },
+                  "genre": { "$ref": "#/components/schemas/Genre" },
+                  "director":
+                    {
+                      "allOf": [{ "$ref": "#/components/schemas/Director" }],
+                      "nullable": true,
+                    },
+                  "_count":
+                    {
+                      "type": "object",
+                      "properties": { "reviews": { "type": "integer" } },
+                    },
+                },
+            },
+          "MovieList":
+            {
+              "type": "object",
+              "properties":
+                {
+                  "data":
+                    {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/Movie" },
+                    },
+                  "meta": { "$ref": "#/components/schemas/Meta" },
+                },
+              "required": ["data", "meta"],
+            },
+          "MovieCreate":
+            {
+              "type": "object",
+              "properties":
+                {
+                  "title": { "type": "string", "minLength": 1 },
+                  "year": { "type": "integer", "minimum": 1900 },
+                  "durationMin": { "type": "integer", "minimum": 1 },
+                  "description":
+                    { "type": "string", "minLength": 1, "nullable": true },
+                  "isShowing": { "type": "boolean" },
+                  "genreId": { "type": "integer", "minimum": 1 },
+                  "directorId":
+                    { "type": "integer", "minimum": 1, "nullable": true },
+                },
+              "required": ["title", "year", "durationMin", "genreId"],
+              "additionalProperties": false,
+            },
+          "MoviePatch":
+            {
+              "type": "object",
+              "properties":
+                {
+                  "title": { "type": "string", "minLength": 1 },
+                  "year": { "type": "integer", "minimum": 1900 },
+                  "durationMin": { "type": "integer", "minimum": 1 },
+                  "description":
+                    { "type": "string", "minLength": 1, "nullable": true },
+                  "isShowing": { "type": "boolean" },
+                  "genreId": { "type": "integer", "minimum": 1 },
+                  "directorId":
+                    { "type": "integer", "minimum": 1, "nullable": true },
+                },
+              "additionalProperties": false,
+              "minProperties": 1,
+            },
+          "Review":
+            {
+              "type": "object",
+              "properties":
+                {
+                  "id": { "type": "integer", "minimum": 1 },
+                  "rating": { "type": "integer", "minimum": 1, "maximum": 5 },
+                  "comment":
+                    { "type": "string", "minLength": 1, "nullable": true },
+                  "authorName": { "type": "string", "minLength": 1 },
+                  "createdAt": { "type": "string", "format": "date-time" },
+                  "movieId": { "type": "integer", "minimum": 1 },
+                },
+            },
+          "ReviewList":
+            {
+              "type": "object",
+              "properties":
+                {
+                  "data":
+                    {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/Review" },
+                    },
+                  "meta": { "$ref": "#/components/schemas/Meta" },
+                },
+              "required": ["data", "meta"],
+            },
+          "ReviewCreate":
+            {
+              "type": "object",
+              "properties":
+                {
+                  "rating": { "type": "integer", "minimum": 1, "maximum": 5 },
+                  "comment":
+                    { "type": "string", "minLength": 1, "nullable": true },
+                  "authorName": { "type": "string", "minLength": 1 },
+                },
+              "required": ["rating", "authorName"],
+              "additionalProperties": false,
+            },
+          "ReviewPatch":
+            {
+              "type": "object",
+              "properties":
+                {
+                  "rating": { "type": "integer", "minimum": 1, "maximum": 5 },
+                  "comment":
+                    { "type": "string", "minLength": 1, "nullable": true },
+                },
+              "additionalProperties": false,
+              "minProperties": 1,
+            },
+          "MovieDetail":
+            {
+              "allOf":
+                [
+                  { "$ref": "#/components/schemas/Movie" },
+                  {
+                    "type": "object",
+                    "required": ["averageRating"],
+                    "properties":
+                      {
+                        "averageRating":
+                          {
+                            "type": "number",
+                            "nullable": true,
+                            "minimum": 1,
+                            "maximum": 5,
+                            "description": "Average of all review ratings, or null if there are no reviews.",
+                            "example": 4.5,
+                          },
+                      },
+                  },
+                ],
+            },
         },
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "minimum": 1
-            }
-          }
-        ]
-      },
-      "patch": {
-        "tags": [
-          "Movie"
-        ],
-        "summary": "PATCH /movies/{id}",
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Movie"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Invalid request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
+      "parameters":
+        {
+          "page":
+            {
+              "name": "page",
+              "in": "query",
+              "schema": { "type": "integer", "minimum": 1, "default": 1 },
+            },
+          "limit":
+            {
+              "name": "limit",
+              "in": "query",
+              "schema":
+                {
+                  "type": "integer",
+                  "minimum": 1,
+                  "default": 10,
+                  "maximum": 50,
+                },
+            },
         },
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "minimum": 1
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/MoviePatch"
-              },
-              "example": {
-                "title": "Demo Movie"
-              }
-            }
-          }
-        }
-      },
-      "delete": {
-        "tags": [
-          "Movie"
-        ],
-        "summary": "DELETE /movies/{id}",
-        "responses": {
-          "204": {
-            "description": "No content"
-          },
-          "400": {
-            "description": "Invalid request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "minimum": 1
-            }
-          }
-        ]
-      }
     },
-    "/genres/{id}/movies": {
-      "get": {
-        "tags": [
-          "Genre"
-        ],
-        "summary": "GET /genres/{id}/movies",
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MovieList"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Invalid request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "minimum": 1
-            }
-          },
-          {
-            "$ref": "#/components/parameters/page"
-          },
-          {
-            "$ref": "#/components/parameters/limit"
-          }
-        ]
-      }
-    },
-    "/directors/{id}/movies": {
-      "get": {
-        "tags": [
-          "Director"
-        ],
-        "summary": "GET /directors/{id}/movies",
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MovieList"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Invalid request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "minimum": 1
-            }
-          },
-          {
-            "$ref": "#/components/parameters/page"
-          },
-          {
-            "$ref": "#/components/parameters/limit"
-          }
-        ]
-      }
-    },
-    "/movies/{id}/reviews": {
-      "get": {
-        "tags": [
-          "Review"
-        ],
-        "summary": "GET /movies/{id}/reviews",
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ReviewList"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Invalid request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "minimum": 1
-            }
-          },
-          {
-            "$ref": "#/components/parameters/page"
-          },
-          {
-            "$ref": "#/components/parameters/limit"
-          },
-          {
-            "name": "sort",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "rating",
-                "createdAt"
-              ]
-            }
-          },
-          {
-            "name": "order",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "asc",
-                "desc"
-              ]
-            }
-          }
-        ]
-      },
-      "post": {
-        "tags": [
-          "Review"
-        ],
-        "summary": "POST /movies/{id}/reviews",
-        "responses": {
-          "201": {
-            "description": "Created",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Review"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Invalid request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Conflict",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "minimum": 1
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ReviewCreate"
-              },
-              "example": {
-                "rating": 5,
-                "authorName": "Demo Reviewer",
-                "comment": "Great film"
-              }
-            }
-          }
-        }
-      }
-    },
-    "/reviews/{id}": {
-      "patch": {
-        "tags": [
-          "Review"
-        ],
-        "summary": "PATCH /reviews/{id}",
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Review"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Invalid request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "minimum": 1
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ReviewPatch"
-              },
-              "example": {
-                "rating": 5
-              }
-            }
-          }
-        }
-      },
-      "delete": {
-        "tags": [
-          "Review"
-        ],
-        "summary": "DELETE /reviews/{id}",
-        "responses": {
-          "204": {
-            "description": "No content"
-          },
-          "400": {
-            "description": "Invalid request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "minimum": 1
-            }
-          }
-        ]
-      }
-    }
-  },
-  "components": {
-    "schemas": {
-      "Error": {
-        "type": "object",
-        "properties": {
-          "message": {
-            "type": "string",
-            "minLength": 1
-          },
-          "field": {
-            "type": "string",
-            "minLength": 1
-          }
-        },
-        "required": [
-          "message"
-        ]
-      },
-      "Meta": {
-        "type": "object",
-        "properties": {
-          "page": {
-            "type": "integer"
-          },
-          "limit": {
-            "type": "integer"
-          },
-          "total": {
-            "type": "integer"
-          },
-          "pages": {
-            "type": "integer"
-          }
-        },
-        "required": [
-          "page",
-          "limit",
-          "total",
-          "pages"
-        ]
-      },
-      "Genre": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "integer",
-            "minimum": 1
-          },
-          "name": {
-            "type": "string",
-            "minLength": 1
-          },
-          "createdAt": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "_count": {
-            "type": "object",
-            "properties": {
-              "movies": {
-                "type": "integer"
-              }
-            }
-          }
-        }
-      },
-      "GenreList": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Genre"
-            }
-          },
-          "meta": {
-            "$ref": "#/components/schemas/Meta"
-          }
-        },
-        "required": [
-          "data",
-          "meta"
-        ]
-      },
-      "GenreCreate": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "minLength": 1
-          }
-        },
-        "required": [
-          "name"
-        ],
-        "additionalProperties": false
-      },
-      "GenrePatch": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "minLength": 1
-          }
-        },
-        "additionalProperties": false,
-        "minProperties": 1
-      },
-      "Director": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "integer",
-            "minimum": 1
-          },
-          "name": {
-            "type": "string",
-            "minLength": 1
-          },
-          "birthYear": {
-            "type": "integer",
-            "nullable": true
-          },
-          "createdAt": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "_count": {
-            "type": "object",
-            "properties": {
-              "movies": {
-                "type": "integer"
-              }
-            }
-          }
-        }
-      },
-      "DirectorList": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Director"
-            }
-          },
-          "meta": {
-            "$ref": "#/components/schemas/Meta"
-          }
-        },
-        "required": [
-          "data",
-          "meta"
-        ]
-      },
-      "DirectorCreate": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "minLength": 1
-          },
-          "birthYear": {
-            "type": "integer",
-            "nullable": true
-          }
-        },
-        "required": [
-          "name"
-        ],
-        "additionalProperties": false
-      },
-      "DirectorPatch": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "minLength": 1
-          },
-          "birthYear": {
-            "type": "integer",
-            "nullable": true
-          }
-        },
-        "additionalProperties": false,
-        "minProperties": 1
-      },
-      "Movie": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "integer",
-            "minimum": 1
-          },
-          "title": {
-            "type": "string",
-            "minLength": 1
-          },
-          "year": {
-            "type": "integer",
-            "minimum": 1900
-          },
-          "durationMin": {
-            "type": "integer",
-            "minimum": 1
-          },
-          "description": {
-            "type": "string",
-            "minLength": 1,
-            "nullable": true
-          },
-          "isShowing": {
-            "type": "boolean"
-          },
-          "genreId": {
-            "type": "integer",
-            "minimum": 1
-          },
-          "directorId": {
-            "type": "integer",
-            "minimum": 1,
-            "nullable": true
-          },
-          "createdAt": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "genre": {
-            "$ref": "#/components/schemas/Genre"
-          },
-          "director": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/Director"
-              }
-            ],
-            "nullable": true
-          },
-          "_count": {
-            "type": "object",
-            "properties": {
-              "reviews": {
-                "type": "integer"
-              }
-            }
-          }
-        }
-      },
-      "MovieList": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Movie"
-            }
-          },
-          "meta": {
-            "$ref": "#/components/schemas/Meta"
-          }
-        },
-        "required": [
-          "data",
-          "meta"
-        ]
-      },
-      "MovieCreate": {
-        "type": "object",
-        "properties": {
-          "title": {
-            "type": "string",
-            "minLength": 1
-          },
-          "year": {
-            "type": "integer",
-            "minimum": 1900
-          },
-          "durationMin": {
-            "type": "integer",
-            "minimum": 1
-          },
-          "description": {
-            "type": "string",
-            "minLength": 1,
-            "nullable": true
-          },
-          "isShowing": {
-            "type": "boolean"
-          },
-          "genreId": {
-            "type": "integer",
-            "minimum": 1
-          },
-          "directorId": {
-            "type": "integer",
-            "minimum": 1,
-            "nullable": true
-          }
-        },
-        "required": [
-          "title",
-          "year",
-          "durationMin",
-          "genreId"
-        ],
-        "additionalProperties": false
-      },
-      "MoviePatch": {
-        "type": "object",
-        "properties": {
-          "title": {
-            "type": "string",
-            "minLength": 1
-          },
-          "year": {
-            "type": "integer",
-            "minimum": 1900
-          },
-          "durationMin": {
-            "type": "integer",
-            "minimum": 1
-          },
-          "description": {
-            "type": "string",
-            "minLength": 1,
-            "nullable": true
-          },
-          "isShowing": {
-            "type": "boolean"
-          },
-          "genreId": {
-            "type": "integer",
-            "minimum": 1
-          },
-          "directorId": {
-            "type": "integer",
-            "minimum": 1,
-            "nullable": true
-          }
-        },
-        "additionalProperties": false,
-        "minProperties": 1
-      },
-      "Review": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "integer",
-            "minimum": 1
-          },
-          "rating": {
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 5
-          },
-          "comment": {
-            "type": "string",
-            "minLength": 1,
-            "nullable": true
-          },
-          "authorName": {
-            "type": "string",
-            "minLength": 1
-          },
-          "createdAt": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "movieId": {
-            "type": "integer",
-            "minimum": 1
-          }
-        }
-      },
-      "ReviewList": {
-        "type": "object",
-        "properties": {
-          "data": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Review"
-            }
-          },
-          "meta": {
-            "$ref": "#/components/schemas/Meta"
-          }
-        },
-        "required": [
-          "data",
-          "meta"
-        ]
-      },
-      "ReviewCreate": {
-        "type": "object",
-        "properties": {
-          "rating": {
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 5
-          },
-          "comment": {
-            "type": "string",
-            "minLength": 1,
-            "nullable": true
-          },
-          "authorName": {
-            "type": "string",
-            "minLength": 1
-          }
-        },
-        "required": [
-          "rating",
-          "authorName"
-        ],
-        "additionalProperties": false
-      },
-      "ReviewPatch": {
-        "type": "object",
-        "properties": {
-          "rating": {
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 5
-          },
-          "comment": {
-            "type": "string",
-            "minLength": 1,
-            "nullable": true
-          }
-        },
-        "additionalProperties": false,
-        "minProperties": 1
-      },
-      "MovieDetail": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/Movie"
-          },
-          {
-            "type": "object",
-            "required": [
-              "averageRating"
-            ],
-            "properties": {
-              "averageRating": {
-                "type": "number",
-                "nullable": true,
-                "minimum": 1,
-                "maximum": 5,
-                "description": "Average of all review ratings, or null if there are no reviews.",
-                "example": 4.5
-              }
-            }
-          }
-        ]
-      }
-    },
-    "parameters": {
-      "page": {
-        "name": "page",
-        "in": "query",
-        "schema": {
-          "type": "integer",
-          "minimum": 1,
-          "default": 1
-        }
-      },
-      "limit": {
-        "name": "limit",
-        "in": "query",
-        "schema": {
-          "type": "integer",
-          "minimum": 1,
-          "default": 10,
-          "maximum": 50
-        }
-      }
-    }
-  }
 }
